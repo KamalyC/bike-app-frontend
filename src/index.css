@@ -1,0 +1,8 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 76px; /* Prevents the sticky navbar from covering section titles */
+  }
+}
