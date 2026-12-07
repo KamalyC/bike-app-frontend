@@ -26,7 +26,7 @@ export default function Footer({ onHomeClick, onOpenBuy, onOpenSell }) {
                 {/* Column 1: Brand Info */}
                 <div>
                     <div className="flex items-center gap-3 mb-4">
-                        <img src={bike1} alt="DriveX Logo" className="h-10 w-10 object-contain bg-orange-200 rounded-lg p-1" />
+                        <img src={bike1} alt="DriveX Logo" className="h-10 w-10 object-contain bg-orange-100 rounded-lg p-1" />
                         <span className="text-2xl font-extrabold text-orange-500">ᴅʀɪᴠᴇ𝗫</span>
                     </div>
                     <p className="text-sm text-slate-400 leading-relaxed mb-5">

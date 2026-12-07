@@ -128,7 +128,7 @@
 
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-
+''
 export default function Buy({ isOpen, onClose, username, userPhone, isRegistered }) {
     const navigate = useNavigate();
     const [selectedBike, setSelectedBike] = useState('Royal Enfield — ₹1,50,000');
