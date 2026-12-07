@@ -101,6 +101,7 @@ export default function Footer({ onHomeClick, onOpenBuy, onOpenSell }) {
                         </li>
                     </ul>
                 </div>
+                
             </div>
 
             {/* Bottom Copyright Bar */}
