@@ -1,3 +1,5 @@
+
+
 // import { useState } from 'react';
 // import { BrowserRouter, Routes, Route, Outlet } from 'react-router-dom';
 // import Navbar from "./components/Navbar";
@@ -71,9 +73,11 @@
 //                         path="/" 
 //                         element={
 //                             <>
-//                                 <Hero currentIndex={heroSlide} 
-//                                       setCurrentIndex={setHeroSlide}
-//                                        />
+//                                 <Hero 
+//                                     currentIndex={heroSlide} 
+//                                     setCurrentIndex={setHeroSlide} 
+//                                     onOpenSell={() => setIsSellOpen(true)}
+//                                 />
 //                                 <Stats extraCustomers={isRegistered ? 1 : 0} />
 //                                 <Products />
 //                                 <Service username={username} userPhone={userPhone} isRegistered={isRegistered} />
@@ -127,7 +131,8 @@
 //     );
 // }
 
-import { useState } from 'react';
+
+import { useState, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Outlet } from 'react-router-dom';
 import Navbar from "./components/Navbar";
 import Login from "./components/Login";
@@ -139,6 +144,7 @@ import Buy from "./components/Buy";
 import Sell from "./components/Sell";
 import Service from "./components/Service";
 import Footer from "./components/Footer";
+import AdminDashboard from "./Admin/AdminDashboard";
 
 function MainLayout({ username, isLoggedIn, isRegistered, onLogout, onHomeClick, onOpenBuy, onOpenSell }) {
     return (
@@ -165,19 +171,30 @@ function MainLayout({ username, isLoggedIn, isRegistered, onLogout, onHomeClick,
 }
 
 export default function App() {
-    const [username, setUsername] = useState('');
-    const [userPhone, setUserPhone] = useState('');
-    const [isLoggedIn, setIsLoggedIn] = useState(false);
-    const [isRegistered, setIsRegistered] = useState(false);
+    const [username, setUsername] = useState(() => localStorage.getItem('drivex_username') || '');
+    const [userPhone, setUserPhone] = useState(() => localStorage.getItem('drivex_phone') || '');
+    const [isLoggedIn, setIsLoggedIn] = useState(() => localStorage.getItem('drivex_loggedIn') === 'true');
+    const [isRegistered, setIsRegistered] = useState(() => localStorage.getItem('drivex_registered') === 'true');
     const [heroSlide, setHeroSlide] = useState(0);
     const [isBuyOpen, setIsBuyOpen] = useState(false);
     const [isSellOpen, setIsSellOpen] = useState(false);
+
+    useEffect(() => {
+        localStorage.setItem('drivex_username', username);
+        localStorage.setItem('drivex_phone', userPhone);
+        localStorage.setItem('drivex_loggedIn', String(isLoggedIn));
+        localStorage.setItem('drivex_registered', String(isRegistered));
+    }, [username, userPhone, isLoggedIn, isRegistered]);
 
     const handleLogout = () => {
         setUsername('');
         setUserPhone('');
         setIsLoggedIn(false);
         setIsRegistered(false);
+        localStorage.removeItem('drivex_username');
+        localStorage.removeItem('drivex_phone');
+        localStorage.removeItem('drivex_loggedIn');
+        localStorage.removeItem('drivex_registered');
     };
 
     return (
@@ -237,6 +254,7 @@ export default function App() {
                         />
                     } 
                 />
+                <Route path="/admin" element={<AdminDashboard />} />
             </Routes>
 
             <Buy 
